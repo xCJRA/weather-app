@@ -1,0 +1,136 @@
+/* src/components/WeatherCard/WeatherCard.css */
+
+.weather-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  /* Transición suave cuando cambia el tema */
+  transition: background var(--transition-normal),
+              border-color var(--transition-normal);
+}
+
+.weather-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--space-5);
+}
+
+.weather-card__city {
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.weather-card__updated {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+.weather-card__refresh {
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+.weather-card__refresh:hover {
+  background: var(--color-surface-2);
+  transform: rotate(180deg);  /* rotación al hacer hover — detalle UX */
+}
+
+/* ─── TEMPERATURA PRINCIPAL ───────────────────────────────────── */
+.weather-card__main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  margin-bottom: var(--space-6);
+}
+
+.weather-card__icon {
+  font-size: 72px;
+  line-height: 1;
+  /* Animación de entrada solo en el ícono */
+  animation: icon-in 400ms ease;
+}
+
+@keyframes icon-in {
+  from { opacity: 0; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.weather-card__temp-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.weather-card__temperature {
+  font-size: var(--text-4xl);
+  font-weight: 800;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+.weather-card__condition {
+  font-size: var(--text-lg);
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.weather-card__feels-like {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* ─── DETALLES ────────────────────────────────────────────────── */
+.weather-card__details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.weather-card__detail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
+
+.weather-card__detail-item span {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.weather-card__detail-item strong {
+  font-size: var(--text-base);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* ─── RESPONSIVE ─────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .weather-card__main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  .weather-card__icon {
+    font-size: 56px;
+  }
+
+  .weather-card__temperature {
+    font-size: var(--text-2xl);
+  }
+}
